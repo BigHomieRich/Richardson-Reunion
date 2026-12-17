@@ -7,5 +7,5 @@ The registration form, census form and payment links are set in the `LINKS` bloc
 
 ## Adding content
 - **Announcements:** copy an `<article>` block in the Announcements section of `index.html` and put the newest on top.
-- **Photos:** add a large copy to `photos/` and a small copy (about 500px) to `photos/thumbs/`, then add the file name to `PHOTOS` in `index.html`. `SLIDES` picks the photos that rotate at the top.
+- **Photos:** add a large copy to `photos/` and a small copy (about 500px) to `photos/thumbs/`, then add the file name to `PHOTOS` in `index.html`.
 - **Videos:** add YouTube links to `VIDEOS` in `index.html`.

@@ -37,16 +37,9 @@ header{background:var(--deep);color:#fff}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
 .hero{padding-bottom:48px}
-header{position:relative;background:linear-gradient(90deg,rgba(27,42,85,.96) 0%,rgba(27,42,85,.88) 45%,rgba(27,42,85,.7) 100%),url(photos/family-tree.jpg) center/cover no-repeat,var(--deep)}
-.slides{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px #0007;border:3px solid var(--gold);background:#0d1430}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
-.slides img.on{opacity:1}
-.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}
-.dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#ffffff80;cursor:pointer}
-.dots button.on{background:var(--gold)}
+header{background:var(--deep)}
+.kin{display:block;width:100%;height:auto;border-radius:16px;border:3px solid var(--gold);box-shadow:0 18px 40px #0007}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:32px}}
-.roots{background:#f4efe6;padding-block:28px}
-.roots img{display:block;width:100%;max-width:1080px;margin:0 auto;border-radius:14px;box-shadow:0 10px 30px #0002}
 .ok-tag{display:inline-block;font-size:13px;font-weight:600;background:#2e7d4f;color:#fff;border-radius:6px;padding:1px 8px;vertical-align:middle}
 .news{display:grid;gap:16px;max-width:860px}
 .news article{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:18px 22px}
@@ -143,10 +136,9 @@ footer b{color:#fff}
 <div class="when"><span>July 16 to 18, 2027</span><span>North Charleston · Huger, SC</span></div>
 <div class="ctas"><a class="btn" href="#tickets">Register and pay</a><a class="btn ghost" href="#census">Fill out the family census</a></div>
 </div>
-<div class="slides" id="slides" aria-label="Photos from past Richardson family gatherings"><div class="dots" id="dots"></div></div>
+<img class="kin" src="photos/family-tree.jpg" alt="Richardson Kinfolk: for the descendants of Nelson and Sarah Richardson, with portraits of the family elders">
 </div></header>
 
-<div class="roots"><div class="wrap"><img src="photos/family-tree.jpg" alt="Richardson Kinfolk: for the descendants of Nelson and Sarah Richardson, with portraits of the family elders"></div></div>
 
 <section id="announcements"><div class="wrap">
 <h2>Announcements</h2>
@@ -251,7 +243,6 @@ const VIDEOS=[
 ];
 /* ===== Photos: files in the photos folder (a small copy of each goes in photos/thumbs) ===== */
 const PHOTOS=["photo-02.jpg","photo-03.jpg","photo-04.jpg","photo-05.jpg","photo-06.jpg","photo-07.jpg","photo-08.jpg","photo-09.jpg","photo-10.jpg","photo-11.jpg","photo-12.jpg","photo-13.jpg","photo-14.jpg","photo-15.jpg","photo-16.jpg","photo-17.jpg","photo-18.jpg","photo-19.jpg","photo-20.jpg","photo-21.jpg","photo-22.jpg","photo-23.jpg","photo-24.jpg","photo-25.jpg","photo-26.jpg","photo-27.jpg","photo-28.jpg","photo-29.jpg","photo-30.jpg","photo-31.jpg","photo-32.jpg","photo-33.jpg","photo-34.jpg","photo-35.jpg","photo-36.jpg","photo-37.jpg","photo-38.jpg","photo-39.jpg","photo-40.jpg","photo-41.jpg","photo-42.jpg","photo-43.jpg"];
-const SLIDES=["photo-02.jpg","photo-03.jpg","photo-09.jpg","photo-12.jpg","photo-06.jpg","photo-18.jpg","photo-27.jpg","photo-22.jpg","photo-04.jpg","photo-28.jpg","photo-31.jpg","photo-15.jpg"];
 {
 const $=id=>document.getElementById(id);
 document.querySelectorAll("[data-link]").forEach(a=>{
@@ -278,10 +269,6 @@ function calc(){
   $("sum").innerHTML=`<div class="hl">Deposit due by April 2<b>${money(deposit)}</b></div><div>Balance due by June 4<b>${money(total-deposit)}</b></div><div>Total for ${n} ${n===1?"person":"people"}<b>${money(total)}</b></div>`;
 }
 $("adda").onclick=()=>addAtt();
-/* slideshow */
-{const box=$("slides"),dots=$("dots");const imgs=SLIDES.map((f,i)=>{const im=document.createElement("img");im.src="photos/"+f;im.alt="Richardson family gathering";if(i)im.loading="lazy";box.insertBefore(im,dots);const b=document.createElement("button");b.setAttribute("aria-label","Show photo "+(i+1));b.onclick=()=>{show(i);reset()};dots.append(b);return im});
-let cur=0,t;const show=i=>{imgs[cur].classList.remove("on");dots.children[cur].classList.remove("on");cur=(i+imgs.length)%imgs.length;imgs[cur].classList.add("on");dots.children[cur].classList.add("on")};
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;const reset=()=>{clearInterval(t);if(!reduce)t=setInterval(()=>show(cur+1),5000)};show(0);reset()}
 /* gallery + lightbox */
 {const g=$("gal");PHOTOS.forEach((f,i)=>{const b=document.createElement("button");b.innerHTML=`<img src="photos/thumbs/${f}" loading="lazy" alt="Richardson family photo ${i+1}">`;b.onclick=()=>open(i);g.append(b)});
 let k=0;const lb=$("lb"),show=i=>{k=(i+PHOTOS.length)%PHOTOS.length;$("lbi").src="photos/"+PHOTOS[k];$("lbi").alt="Richardson family photo "+(k+1);$("lbc").textContent=(k+1)+" of "+PHOTOS.length};
