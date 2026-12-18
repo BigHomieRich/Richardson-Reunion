@@ -191,24 +191,28 @@ footer b{color:#fff}
 
 
 <div class="cta-card">
-<h3>Step 1: Figure out what you owe</h3>
-<p class="note" style="margin-top:0">Add everyone you're paying for, including yourself if you're coming. Age on the reunion weekend sets the ticket price. Nothing you type here is saved or sent anywhere.</p>
-<div id="att"></div>
-<button type="button" class="btn ghost" id="adda" style="margin:14px 0 18px">Add a person</button>
-<div class="sum" id="sum"></div>
-</div>
-
-<div class="cta-card">
-<h3>Step 2: Register everyone</h3>
+<h3>Step 1: Register yourself and everyone you're paying for</h3>
 <p>Fill out the registration form once for your group: your name and contact info, plus the name, age and T-shirt size of each person you're paying for.</p>
 <div class="pay"><a class="btn" data-link="REGISTRATION_FORM" href="#tickets">Open the registration form</a></div>
 </div>
 
 <div class="cta-card">
-<h3>Step 3: Make your payment</h3>
+<h3>Step 2: Make your payment</h3>
 <p>Pay the deposit total by April 2 and the rest by June 4. Put your name in the payment note so the finance team can match it to your registration. The deposit is non-refundable. A processing fee is added at checkout for balance and pay-in-full payments, but not for the deposit.</p>
 <div class="pay"><a class="btn" data-link="PAYMENT" href="#tickets">Pay online</a></div>
 <p class="note">Payments are handled by the payment service, never on this page.</p>
+</div>
+
+<div class="cta-card">
+<h3>Not sure what you owe?</h3>
+<p style="margin-top:0">Use the price calculator to add up the tickets for your group.</p>
+<button type="button" class="btn ghost" id="opencalc" aria-expanded="false" aria-controls="calcbox">Open the price calculator</button>
+<div id="calcbox" hidden>
+<p class="note" style="margin-top:16px">Add everyone you're paying for, including yourself if you're coming. Age on the reunion weekend sets the ticket price. Nothing you type here is saved or sent anywhere.</p>
+<div id="att"></div>
+<button type="button" class="btn ghost" id="adda" style="margin:14px 0 18px">Add a person</button>
+<div class="sum" id="sum"></div>
+</div>
 </div>
 </div></section>
 
@@ -278,6 +282,7 @@ function calc(){
   $("sum").innerHTML=`<div class="hl">Deposit due by April 2<b>${money(deposit)}</b></div><div>Balance due by June 4 (plus processing fee)<b>${money(total-deposit)}</b></div><div>Total for ${n} ${n===1?"person":"people"}<b>${money(total)}</b></div>`;
 }
 $("adda").onclick=()=>addAtt();
+$("opencalc").onclick=()=>{const box=$("calcbox"),o=box.hidden;box.hidden=!o;$("opencalc").setAttribute("aria-expanded",o);$("opencalc").textContent=o?"Hide the price calculator":"Open the price calculator";if(o&&!document.querySelector(".calc"))addAtt()};
 /* gallery + lightbox */
 {const g=$("gal");PHOTOS.forEach((f,i)=>{const b=document.createElement("button");b.innerHTML=`<img src="photos/thumbs/${f}" loading="lazy" alt="Richardson family photo ${i+1}">`;b.onclick=()=>open(i);g.append(b)});
 let k=0;const lb=$("lb"),show=i=>{k=(i+PHOTOS.length)%PHOTOS.length;$("lbi").src="photos/"+PHOTOS[k];$("lbi").alt="Richardson family photo "+(k+1);$("lbc").textContent=(k+1)+" of "+PHOTOS.length};
@@ -287,7 +292,7 @@ document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")
 /* videos */
 {const v=$("vids");const yt=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:null};
 const list=VIDEOS.filter(x=>yt(x.url));v.innerHTML=list.length?list.map(x=>`<iframe src="https://www.youtube-nocookie.com/embed/${yt(x.url)}" title="${String(x.title||"Reunion video").replace(/"/g,"&quot;")}" allowfullscreen loading="lazy"></iframe>`).join(""):'<div class="empty">Promotional and announcement videos will appear here soon.</div>'}
-addAtt();
+calc();
 }
 </script>
 </body>
