@@ -206,9 +206,10 @@ footer b{color:#fff}
 </div>
 
 <div class="cta-card">
-<h3>Not sure what you owe?</h3>
-<p style="margin-top:0">Already registered? Look up your balance with the email from your registration. Not registered yet? Use the price calculator to add up the tickets for your group.</p>
+<h3>Look up your balance or T-shirt sizes</h3>
+<p style="margin-top:0">Already registered? Look up your balance, or check and change your household's T-shirt sizes (until June 4), with the email and phone from your registration. Not registered yet? Use the price calculator to add up the tickets for your group.</p>
 <div class="pay"><a class="btn" data-link="BALANCE_LOOKUP" href="#tickets">Look up my balance</a>
+<a class="btn" data-link="SHIRT_LOOKUP" href="#tickets">Check or change T-shirt sizes</a>
 <button type="button" class="btn ghost" id="opencalc" aria-expanded="false" aria-controls="calcbox">Open the price calculator</button></div>
 <div id="calcbox" hidden>
 <p class="note" style="margin-top:16px">Add everyone you're paying for, including yourself if you're coming. Age on the reunion weekend sets the ticket price. Nothing you type here is saved or sent anywhere.</p>
@@ -253,6 +254,7 @@ const LINKS={
   REGISTRATION_FORM:"https://docs.google.com/forms/d/e/1FAIpQLScjZr5-WHFnEDm5QCdFfAs07ZZ46pLCUeZIiBXB58hnWrFzvQ/viewform",  // Google Form for registration
   CENSUS_FORM:"https://docs.google.com/forms/d/e/1FAIpQLSefXq9o1f9BRM-YRSzEI0kD_09vwT1K49VtfpyX7rD48IvS9g/viewform",  // Google Form for the family census
   BALANCE_LOOKUP:"https://script.google.com/macros/s/AKfycbxRy6jY0a_kQoCNdwStZsYk1oMhQ34b8yMv8Ym_Rw6K0Twg8mogYq7m9pqIxrKVNIlf/exec?page=balance",     // dashboard web app address + ?page=balance
+  SHIRT_LOOKUP:"",       // dashboard web app address + ?page=shirts
   PAYMENT:""             // PayPal, Square, Cash App or Stripe payment link
 };
 /* ===== Videos: add YouTube links, e.g. {title:"Save the date", url:"https://youtu.be/XXXX"} ===== */
